@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api import metrics
+from api import metrics, ws_metrics
 import uvicorn
 
 app = FastAPI(
@@ -20,6 +20,7 @@ app.add_middleware(
 
 # Registro de routers
 app.include_router(metrics.router)
+app.include_router(ws_metrics.router)
 
 # Endpoint de salud
 @app.get("/health", tags=["Health"])

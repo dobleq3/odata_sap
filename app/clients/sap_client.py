@@ -11,7 +11,7 @@ def get_sap_metrics():
     Lanza:
         Exception si la solicitud falla.
     """
-    endpoint = f"{SAP_BASE_URL}/MetricasSet"
+    endpoint = f"{SAP_BASE_URL}/MetricasSet?Unidad=USD&Fecha=2025-10-24"
     headers = {
         "Accept": "application/json"
     }
